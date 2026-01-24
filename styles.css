@@ -1,0 +1,173 @@
+/* Simple dark UI */
+:root{
+  --bg:#0b0f17;
+  --panel:#121a2a;
+  --panel2:#0f1624;
+  --border:#22304b;
+  --text:#e7eefc;
+  --muted:#9bb0d4;
+  --accent:#3aa0ff;
+  --accent2:#7c4dff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 15% -20%, rgba(124,77,255,.25), transparent 55%),
+              radial-gradient(900px 500px at 85% -10%, rgba(58,160,255,.22), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+.topbar{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 18px;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,12,20,.7);
+  backdrop-filter: blur(10px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand{
+  display:flex; gap:12px; align-items:center;
+}
+.logo{
+  width:40px;height:40px;border-radius:12px;
+  background: linear-gradient(135deg, rgba(58,160,255,.95), rgba(124,77,255,.95));
+  box-shadow: 0 10px 30px rgba(58,160,255,.2);
+}
+.title{font-weight:800; letter-spacing:.2px}
+.subtitle{font-size:12px;color:var(--muted)}
+
+.ton{
+  min-width: 240px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:rgba(18,26,42,.7);
+}
+.ton-row{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.ton-row.small{font-size:12px;color:var(--muted);margin-top:4px}
+.label{color:var(--muted)}
+.value{font-weight:800}
+.unit{color:var(--muted);font-weight:700}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+.small{font-size:12px}
+
+.content{max-width:980px;margin:0 auto;padding:18px}
+.tabs{
+  display:flex;gap:10px;flex-wrap:wrap;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(18,26,42,.55);
+}
+.tab{
+  border:1px solid transparent;
+  background:rgba(15,22,36,.8);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+}
+.tab.active{
+  border-color:rgba(58,160,255,.55);
+  box-shadow: 0 0 0 3px rgba(58,160,255,.12) inset;
+}
+
+.panel{display:none;margin-top:14px}
+.panel.active{display:block}
+
+h1{margin:12px 0 6px}
+.muted{color:var(--muted)}
+
+.card{
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(18,26,42,.6);
+  padding:14px;
+  margin-top:14px;
+}
+.card-title{font-weight:900;margin-bottom:8px}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:14px;
+}
+@media (max-width: 860px){
+  .topbar{flex-direction:column;align-items:stretch}
+  .ton{min-width:auto}
+  .grid{grid-template-columns:1fr}
+}
+
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+.btn{
+  border:1px solid rgba(58,160,255,.35);
+  background: linear-gradient(180deg, rgba(58,160,255,.22), rgba(58,160,255,.12));
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:800;
+}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.btn.secondary{
+  border-color:rgba(155,176,212,.25);
+  background:rgba(15,22,36,.75);
+}
+
+.profileBox{
+  display:flex;align-items:center;gap:12px;
+  margin-top:14px;
+  padding:12px;
+  border:1px dashed rgba(155,176,212,.25);
+  border-radius:14px;
+}
+.avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(155,176,212,.16);
+  border:2px solid rgba(58,160,255,.35);
+  background-size:cover;
+  background-position:center;
+}
+
+.hint{
+  margin-top:12px;
+  font-size:12px;
+  color:rgba(231,238,252,.9);
+  background:rgba(124,77,255,.10);
+  border:1px solid rgba(124,77,255,.25);
+  padding:10px 12px;
+  border-radius:12px;
+}
+
+.kv{margin-top:10px}
+.k{font-size:12px;color:var(--muted)}
+.v{margin-top:6px}
+
+.bottombar{
+  position:sticky;
+  bottom:0;
+  padding:12px 18px;
+  border-top:1px solid var(--border);
+  background:rgba(8,12,20,.75);
+  backdrop-filter: blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.wallet{display:flex;gap:10px;flex-wrap:wrap}

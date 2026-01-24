@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TON + Google Auth Demo</title>
+  <link rel="icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Demo</div>
+        <div class="subtitle">Google Auth + TON Connect</div>
+      </div>
+    </div>
+
+    <div class="ton">
+      <div class="ton-row">
+        <span class="label">Баланс:</span>
+        <span id="tonBalance" class="value">—</span>
+        <span class="unit">TON</span>
+      </div>
+      <div class="ton-row small">
+        <span class="label">Адрес:</span>
+        <span id="tonAddress" class="mono">не подключен</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">Главная</button>
+      <button class="tab" data-tab="menu1">Меню 1</button>
+      <button class="tab" data-tab="menu2">Меню 2</button>
+      <button class="tab" data-tab="profile">Профиль</button>
+    </nav>
+
+    <section id="home" class="panel active">
+      <h1>Главная</h1>
+      <p class="muted">Меню пустые по задаче. Внизу — подключение кошелька. В профиле — вход через Google.</p>
+      <div class="card">
+        <div class="card-title">Статус</div>
+        <div id="statusLine" class="muted">Ожидание действий…</div>
+      </div>
+    </section>
+
+    <section id="menu1" class="panel">
+      <h1>Меню 1</h1>
+      <p class="muted">Пусто.</p>
+    </section>
+
+    <section id="menu2" class="panel">
+      <h1>Меню 2</h1>
+      <p class="muted">Пусто.</p>
+    </section>
+
+    <section id="profile" class="panel">
+      <h1>Профиль</h1>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">Google авторизация</div>
+          <p class="muted">
+            Тут используется Firebase Auth (Google provider). Тебе нужно вставить свой Firebase config в <span class="mono">app.js</span>.
+          </p>
+
+          <div class="row">
+            <button id="btnGoogleSignIn" class="btn">Войти через Google</button>
+            <button id="btnGoogleSignOut" class="btn secondary" disabled>Выйти</button>
+          </div>
+
+          <div class="profileBox">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <div id="userName" class="value">Не вошёл</div>
+              <div id="userEmail" class="muted">—</div>
+            </div>
+          </div>
+
+          <div class="hint">
+            ⚠️ Если ты хочешь «настоящую» авторизацию для доступа к платным функциям — нужен сервер (проверка токена, выдача сессии).
+            Иначе это просто клиентский вход.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Заметка</div>
+          <p class="muted">
+            TON баланс берётся через публичный API. Это удобно, но не идеально: может быть лимит запросов или CORS.
+            Для надёжности делай прокси на бэкенде.
+          </p>
+          <div class="kv">
+            <div class="k">TON API endpoint</div>
+            <div class="v mono" id="apiInfo">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <div class="wallet">
+      <button id="btnConnectWallet" class="btn">Connect Wallet</button>
+      <button id="btnDisconnectWallet" class="btn secondary" disabled>Disconnect</button>
+    </div>
+    <div class="muted small">TON Connect UI modal откроется автоматически.</div>
+  </footer>
+
+  <!-- TON Connect UI -->
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+
+  <!-- Firebase (Auth) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    window.__firebase = { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged };
+  </script>
+
+  <script src="./app.js"></script>
+</body>
+</html>
