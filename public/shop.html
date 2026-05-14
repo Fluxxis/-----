@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Маркетплейс</title>
+  <link rel="icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Маркетплейс</div>
+        <div class="subtitle">TON оплата · USD баланс</div>
+      </div>
+    </div>
+
+    <div class="balances">
+      <div class="ton">
+        <div class="ton-row">
+          <span class="label">Баланс $:</span>
+          <span id="usdBalance" class="value">0.00</span>
+          <span class="unit">USD</span>
+        </div>
+        <div class="ton-row small">
+          <button class="link-btn haptic" id="btnDeposit">+ Пополнить</button>
+        </div>
+      </div>
+      <div class="ton">
+        <div class="ton-row">
+          <span class="label">TON курс:</span>
+          <span id="tonRate" class="value">…</span>
+          <span class="unit">USD/TON</span>
+        </div>
+        <div class="ton-row small">
+          <a id="rateInfo" class="link-btn haptic" href="#" target="_blank" rel="noopener">смотреть курс →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <nav class="tabs">
+      <a class="tab haptic" href="/">← На главную</a>
+      <button class="tab active haptic" data-tab="shop">Витрина</button>
+      <button class="tab haptic" data-tab="orders">Мои заказы</button>
+    </nav>
+
+    <section id="shop" class="panel active">
+      <h1>Товары</h1>
+      <p class="muted">Минимальный депозит для оплаты TON: <b id="minUsdLabel">$15</b>. Можно платить с баланса, если он пополнен через админа.</p>
+      <div id="productsGrid" class="products-grid"></div>
+      <div id="emptyHint" class="card" style="display:none">
+        <div class="card-title">Пусто</div>
+        <p class="muted">Админ ещё не добавил товары. Зайдите позже.</p>
+      </div>
+    </section>
+
+    <section id="orders" class="panel">
+      <h1>Мои заказы</h1>
+      <div id="ordersList" class="stack"></div>
+    </section>
+  </main>
+
+  <!-- Buy modal -->
+  <div class="modal-backdrop" id="buyModal">
+    <div class="modal">
+      <h2 id="buyTitle">Оформление заказа</h2>
+      <div class="muted" id="buySummary">—</div>
+
+      <div class="warn-box" id="warnBox">
+        ⚠️ Перед оплатой подготовьте: <b>название города/посёлка</b> и <b>почтовый индекс</b>.
+        Без этих данных заказ не будет обработан.
+      </div>
+
+      <label class="field">
+        <span>Город / посёлок</span>
+        <input id="buyCity" class="input" placeholder="например: Москва" />
+      </label>
+      <label class="field">
+        <span>Почтовый индекс</span>
+        <input id="buyZip" class="input" placeholder="например: 101000" />
+      </label>
+
+      <div class="row">
+        <button id="payBalance" class="btn haptic">Оплатить с баланса</button>
+        <button id="payTon" class="btn haptic">Оплатить TON</button>
+        <button id="buyCancel" class="btn secondary haptic">Отмена</button>
+      </div>
+      <div id="buyStatus" class="muted small" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- Deposit modal -->
+  <div class="modal-backdrop" id="depModal">
+    <div class="modal">
+      <h2>Пополнение баланса</h2>
+      <p class="muted">TON-оплата автоматическая (от <b id="depMinUsd">$15</b>). Рубли/гривны — через админа.</p>
+
+      <label class="field">
+        <span>Сумма, $ USD</span>
+        <input id="depAmount" class="input" type="number" min="1" step="0.01" placeholder="20.00" />
+      </label>
+
+      <label class="field">
+        <span>Метод</span>
+        <select id="depMethod" class="input">
+          <option value="ton">TON (от $15, моментально)</option>
+        </select>
+      </label>
+
+      <div id="manualBox" style="display:none">
+        <label class="field">
+          <span>Контакт для связи (Telegram / email)</span>
+          <input id="depContact" class="input" placeholder="@your_tg" />
+        </label>
+        <label class="field">
+          <span>Заметка (опционально)</span>
+          <textarea id="depNote" class="input" placeholder="Любая доп. инфа"></textarea>
+        </label>
+        <div id="manualInstructions" class="warn-box" style="display:none"></div>
+      </div>
+
+      <div class="warn-box" id="depWarn">
+        ⚠️ Перед оплатой подготовьте <b>город/посёлок</b> и <b>почтовый индекс</b> — они потребуются при заказе.
+      </div>
+
+      <div class="row">
+        <button id="depSubmit" class="btn haptic">Продолжить</button>
+        <button id="depCancel" class="btn secondary haptic">Отмена</button>
+      </div>
+      <div id="depStatus" class="muted small" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <footer class="bottombar">
+    <div class="muted small">Кошелёк TON: <span id="tonWalletShort" class="mono">—</span></div>
+    <div class="muted small">Минимальная TON-оплата: <span id="minUsdFooter">$15</span></div>
+  </footer>
+
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <script src="./common.js"></script>
+  <script src="./shop.js"></script>
+</body>
+</html>

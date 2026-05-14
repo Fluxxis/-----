@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>TON + Google Auth Demo</title>
   <link rel="icon" href="./icon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -17,25 +17,38 @@
       </div>
     </div>
 
-    <div class="ton">
-      <div class="ton-row">
-        <span class="label">Баланс:</span>
-        <span id="tonBalance" class="value">—</span>
-        <span class="unit">TON</span>
+    <div class="balances">
+      <div class="ton">
+        <div class="ton-row">
+          <span class="label">Баланс $:</span>
+          <span id="usdBalance" class="value">0.00</span>
+          <span class="unit">USD</span>
+        </div>
+        <div class="ton-row small">
+          <a href="/shop" class="link-btn haptic">Открыть маркетплейс →</a>
+        </div>
       </div>
-      <div class="ton-row small">
-        <span class="label">Адрес:</span>
-        <span id="tonAddress" class="mono">не подключен</span>
+
+      <div class="ton">
+        <div class="ton-row">
+          <span class="label">Баланс:</span>
+          <span id="tonBalance" class="value">—</span>
+          <span class="unit">TON</span>
+        </div>
+        <div class="ton-row small">
+          <span class="label">Адрес:</span>
+          <span id="tonAddress" class="mono">не подключен</span>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="content">
     <nav class="tabs">
-      <button class="tab active" data-tab="home">Главная</button>
-      <button class="tab" data-tab="menu1">Меню 1</button>
-      <button class="tab" data-tab="menu2">Меню 2</button>
-      <button class="tab" data-tab="profile">Профиль</button>
+      <button class="tab active haptic" data-tab="home">Главная</button>
+      <button class="tab haptic" data-tab="menu1">Меню 1</button>
+      <button class="tab haptic" data-tab="menu2">Меню 2</button>
+      <button class="tab haptic" data-tab="profile">Профиль</button>
     </nav>
 
     <section id="home" class="panel active">
@@ -44,6 +57,13 @@
       <div class="card">
         <div class="card-title">Статус</div>
         <div id="statusLine" class="muted">Ожидание действий…</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Маркетплейс</div>
+        <p class="muted">Перейдите в маркетплейс, чтобы увидеть товары и оформить заказ.</p>
+        <div class="row">
+          <a class="btn haptic" href="/shop">Открыть маркетплейс</a>
+        </div>
       </div>
     </section>
 
@@ -68,8 +88,8 @@
           </p>
 
           <div class="row">
-            <button id="btnGoogleSignIn" class="btn">Войти через Google</button>
-            <button id="btnGoogleSignOut" class="btn secondary" disabled>Выйти</button>
+            <button id="btnGoogleSignIn" class="btn haptic">Войти через Google</button>
+            <button id="btnGoogleSignOut" class="btn secondary haptic" disabled>Выйти</button>
           </div>
 
           <div class="profileBox">
@@ -103,8 +123,8 @@
 
   <footer class="bottombar">
     <div class="wallet">
-      <button id="btnConnectWallet" class="btn">Connect Wallet</button>
-      <button id="btnDisconnectWallet" class="btn secondary" disabled>Disconnect</button>
+      <button id="btnConnectWallet" class="btn haptic">Connect Wallet</button>
+      <button id="btnDisconnectWallet" class="btn secondary haptic" disabled>Disconnect</button>
     </div>
     <div class="muted small">TON Connect UI modal откроется автоматически.</div>
   </footer>
@@ -120,6 +140,7 @@
     window.__firebase = { initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged };
   </script>
 
+  <script src="./common.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
