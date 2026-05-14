@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Админ-панель</title>
+  <link rel="icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Админ-панель</div>
+        <div class="subtitle">Маркетплейс / TON</div>
+      </div>
+    </div>
+    <div class="balances">
+      <div class="ton">
+        <div class="ton-row">
+          <span class="label">Сессия:</span>
+          <span id="sessState" class="value">—</span>
+        </div>
+        <div class="ton-row small">
+          <button id="btnLogout" class="link-btn haptic" style="display:none">Выйти</button>
+          <a href="/shop" class="link-btn haptic">Магазин →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section id="loginPanel" class="panel active">
+      <div class="card" style="max-width:420px;margin:24px auto">
+        <div class="card-title">Вход</div>
+        <label class="field"><span>Логин</span><input id="loginUser" class="input" autocomplete="username" /></label>
+        <label class="field"><span>Пароль</span><input id="loginPass" class="input" type="password" autocomplete="current-password" /></label>
+        <div class="row">
+          <button id="btnLogin" class="btn haptic">Войти</button>
+        </div>
+        <div id="loginStatus" class="muted small" style="margin-top:10px"></div>
+        <div class="hint">Учётка задаётся в <span class="kbd">config.json</span> → <span class="kbd">admin.username/password</span>.</div>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="panel">
+      <nav class="tabs">
+        <button class="tab active haptic" data-tab="products">Товары</button>
+        <button class="tab haptic" data-tab="users">Пользователи</button>
+        <button class="tab haptic" data-tab="deposits">Заявки на пополнение</button>
+        <button class="tab haptic" data-tab="orders">Заказы / TON</button>
+      </nav>
+
+      <section id="products" class="panel active">
+        <div class="card">
+          <div class="card-title">Добавить товар</div>
+          <label class="field"><span>Название</span><input id="prTitle" class="input" /></label>
+          <label class="field"><span>Описание</span><textarea id="prDesc" class="input"></textarea></label>
+          <label class="field"><span>Цена (USD)</span><input id="prPrice" class="input" type="number" step="0.01" min="0" /></label>
+          <label class="field"><span>Картинка</span><input id="prImage" class="input" type="file" accept="image/*" /></label>
+          <div class="row">
+            <button id="prAdd" class="btn haptic">Добавить товар</button>
+          </div>
+          <div id="prStatus" class="muted small" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Список товаров</div>
+          <div id="prList" class="products-grid"></div>
+        </div>
+      </section>
+
+      <section id="users" class="panel">
+        <div class="card">
+          <div class="card-title">Пользователи (баланс в USD)</div>
+          <table class="tbl"><thead><tr>
+            <th>UID</th><th>Баланс</th><th>Изменить</th><th>История</th>
+          </tr></thead><tbody id="usersTbody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="deposits" class="panel">
+        <div class="card">
+          <div class="card-title">Заявки на пополнение (RUB / UAH)</div>
+          <table class="tbl"><thead><tr>
+            <th>ID</th><th>UID</th><th>Метод</th><th>Сумма</th><th>Контакт</th><th>Заметка</th><th>Статус</th><th>Действия</th>
+          </tr></thead><tbody id="depTbody"></tbody></table>
+        </div>
+      </section>
+
+      <section id="orders" class="panel">
+        <div class="card">
+          <div class="card-title">Заказы и TON-транзакции</div>
+          <table class="tbl"><thead><tr>
+            <th>ID</th><th>UID</th><th>Тип</th><th>Товар</th><th>Сумма</th><th>TX</th><th>Город</th><th>Индекс</th><th>Статус</th><th>Действия</th>
+          </tr></thead><tbody id="ordTbody"></tbody></table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./common.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

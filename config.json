@@ -1,0 +1,45 @@
+{
+  "server": {
+    "port": 8787,
+    "host": "127.0.0.1"
+  },
+  "cloudflared": {
+    "binary": "cloudflared",
+    "extraArgs": []
+  },
+  "admin": {
+    "username": "admin",
+    "password": "change-me-now",
+    "sessionSecret": "please-change-this-long-random-string"
+  },
+  "telegram": {
+    "botToken": "PASTE_BOT_TOKEN_HERE",
+    "adminChatId": "PASTE_ADMIN_CHAT_ID_HERE",
+    "notifyOnVisit": true,
+    "notifyOnPurchase": true,
+    "notifyOnDeposit": true
+  },
+  "payments": {
+    "minUsd": 15,
+    "tonWallet": "UQDxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "tonRateApi": "https://tonapi.io/v2/rates?tokens=ton&currencies=usd",
+    "rateInfoUrl": "https://www.coingecko.com/en/coins/toncoin",
+    "manualMethods": [
+      {
+        "id": "rub_card",
+        "label": "Рубли (карта РФ)",
+        "currency": "RUB",
+        "instructions": "Свяжитесь с админом @your_admin_tg для получения реквизитов карты РФ. После перевода пришлите чек."
+      },
+      {
+        "id": "uah_card",
+        "label": "Гривны (карта UA)",
+        "currency": "UAH",
+        "instructions": "Свяжитесь с админом @your_admin_tg для получения реквизитов карты UA. После перевода пришлите чек."
+      }
+    ]
+  },
+  "warnings": {
+    "beforePayment": "Перед оплатой подготовьте: НАЗВАНИЕ ГОРОДА/ПОСЕЛКА и ПОЧТОВЫЙ ИНДЕКС. Без этих данных заказ оформить не получится."
+  }
+}
